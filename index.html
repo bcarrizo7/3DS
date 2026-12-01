@@ -18,7 +18,12 @@
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         .float-animation { animation: float 3s ease-in-out infinite; }
         #particles-js, #collab-particles, #navbar-particles { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; }
-        #three-container { width: 300px; height: 300px; margin: 0 auto 20px; position: relative; z-index: 5; }
+        #three-container { width: 300px; height: 300px; margin: 0 auto 20px; position: relative; z-index: 5; touch-action: pan-y; }
+        #inicio { position: relative; }
+        .hero-spacer { height: 24px; flex: none; }
+        #three-container { margin-top: 40px; }
+        @media (min-width: 768px) { .hero-spacer { height: 18px; } #three-container { margin-top: 70px; } }
+        .hero3d-canvas { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; display: block; }
         .content-container { position: relative; z-index: 10; }
         .glow-text { text-shadow: 0 0 10px rgba(250, 204, 21, 0.7); }
         .tech-border { border: 1px solid rgba(250, 204, 21, 0.3); box-shadow: 0 0 15px rgba(250, 204, 21, 0.2); }
@@ -239,6 +244,239 @@
             margin-top: 16px;
         }
 
+        /* Evita scroll lateral en celular (las animaciones slide-in parten corridas) */
+        body > section, body > footer { overflow-x: clip; }
+
+        /* Servicios */
+        .svc-glow { position: absolute; left: 50%; top: 38%; width: 900px; height: 520px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(250, 204, 21, 0.10), transparent 70%); pointer-events: none; }
+        .svc-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(250, 204, 21, 0.85); }
+        .svc-eyebrow::before, .svc-eyebrow::after { content: ''; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #facc15); }
+        .svc-eyebrow::after { transform: scaleX(-1); }
+        .svc-lead { max-width: 34rem; margin: 14px auto 0; color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; }
+        .svc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+        @media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1100px) { .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .svc-card { position: relative; display: flex; flex-direction: column; padding: 16px 18px 20px; border-radius: 18px; overflow: hidden; isolation: isolate;
+            background: linear-gradient(180deg, rgba(31, 41, 55, 0.85), rgba(17, 24, 39, 0.92)); border: 1px solid rgba(250, 204, 21, 0.18);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+            transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s ease, box-shadow .35s ease; }
+        .svc-card::before { content: ''; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, transparent, #facc15, transparent); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+        .svc-card::after { content: ''; position: absolute; inset: auto 0 0 0; height: 0; z-index: -1;
+            background: repeating-linear-gradient(0deg, rgba(250, 204, 21, 0.07) 0 2px, transparent 2px 7px);
+            -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent);
+            transition: height .7s cubic-bezier(.2, .7, .2, 1); }
+        .svc-card:hover, .svc-card:focus-within { transform: translateY(-6px); border-color: rgba(250, 204, 21, 0.55); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 50px -22px rgba(250, 204, 21, 0.35); }
+        .svc-card:hover::before, .svc-card:focus-within::before { transform: scaleX(1); }
+        .svc-card:hover::after, .svc-card:focus-within::after { height: 100%; }
+        .svc-card h3 { font-size: 1.25rem; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 8px; }
+        .svc-card p { color: #cbd5e1; line-height: 1.55; font-size: .95rem; }
+        .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 22px; }
+        .svc-tags li { font-size: 12px; font-weight: 600; color: #fde68a; padding: 4px 10px; border-radius: 999px; background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.2); }
+        .svc-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: .95rem; color: #facc15;
+            border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.04); transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+        .svc-btn span { transition: transform .25s ease; }
+        .svc-btn:hover, .svc-btn:focus-visible { background: #facc15; color: #111827; box-shadow: 0 10px 26px -10px rgba(250, 204, 21, 0.7); outline: none; }
+        .svc-btn:hover span, .svc-btn:focus-visible span { transform: translateX(4px); }
+
+        /* Escenario animado de cada tarjeta */
+        .svc-stage { position: relative; height: 124px; margin-bottom: 20px; border-radius: 13px; display: grid; place-items: center; overflow: hidden;
+            background: radial-gradient(120% 90% at 50% 100%, rgba(250, 204, 21, 0.10), transparent 60%),
+                linear-gradient(rgba(250, 204, 21, 0.05) 1px, transparent 1px) 0 0 / 14px 14px,
+                linear-gradient(90deg, rgba(250, 204, 21, 0.05) 1px, transparent 1px) 0 0 / 14px 14px, rgba(8, 11, 18, 0.55);
+            border: 1px solid rgba(250, 204, 21, 0.12); }
+        .svc-num { position: absolute; top: 8px; right: 12px; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(250, 204, 21, 0.35); transition: -webkit-text-stroke-color .35s ease; }
+        .svc-card:hover .svc-num { -webkit-text-stroke-color: rgba(250, 204, 21, 0.75); }
+
+        /* 01 · Cubo wireframe girando */
+        .a-cube { display: flex; flex-direction: column; align-items: center; gap: 16px; perspective: 420px; }
+        .a-cube__box { position: relative; width: 50px; height: 50px; transform-style: preserve-3d; animation: aCube 9s linear infinite; }
+        .a-cube__box i { position: absolute; inset: 0; border: 1.5px solid rgba(250, 204, 21, 0.9); background: rgba(250, 204, 21, 0.05); box-shadow: 0 0 12px rgba(250, 204, 21, 0.25) inset; }
+        .a-cube__box i:nth-child(1) { transform: translateZ(25px); }
+        .a-cube__box i:nth-child(2) { transform: rotateY(180deg) translateZ(25px); }
+        .a-cube__box i:nth-child(3) { transform: rotateY(90deg) translateZ(25px); }
+        .a-cube__box i:nth-child(4) { transform: rotateY(-90deg) translateZ(25px); }
+        .a-cube__box i:nth-child(5) { transform: rotateX(90deg) translateZ(25px); }
+        .a-cube__box i:nth-child(6) { transform: rotateX(-90deg) translateZ(25px); }
+        @keyframes aCube { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+        .a-cube__dim { position: relative; width: 74px; height: 10px; border-left: 1px solid rgba(250, 204, 21, 0.6); border-right: 1px solid rgba(250, 204, 21, 0.6); font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fde68a; text-align: center; letter-spacing: .08em; }
+        .a-cube__dim::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; border-top: 1px dashed rgba(250, 204, 21, 0.5); }
+        .a-cube__dim b { position: relative; top: 0; padding: 0 5px; background: #0d121b; font-weight: 600; }
+
+        /* 02 · Impresora poniendo capas */
+        .a-print { position: relative; width: 120px; height: 88px; }
+        .a-print__bed { position: absolute; left: 6px; right: 6px; bottom: 0; height: 3px; border-radius: 2px; background: rgba(250, 204, 21, 0.45); }
+        .a-print__l { position: absolute; left: 22px; width: 76px; height: 6px; border-radius: 2px; background: linear-gradient(180deg, #fde68a, #eab308); box-shadow: 0 1px 0 rgba(0, 0, 0, .35); transform-origin: left; }
+        .a-print__l.p1 { bottom: 4px; animation: aL1 6s linear infinite; }
+        .a-print__l.p2 { bottom: 11px; transform-origin: right; animation: aL2 6s linear infinite; }
+        .a-print__l.p3 { bottom: 18px; animation: aL3 6s linear infinite; }
+        .a-print__l.p4 { bottom: 25px; transform-origin: right; animation: aL4 6s linear infinite; }
+        .a-print__l.p5 { bottom: 32px; animation: aL5 6s linear infinite; }
+        .a-print__rail { position: absolute; left: 0; right: 0; bottom: 30px; height: 2px; border-radius: 2px; background: rgba(148, 163, 184, 0.45); animation: aRail 6s linear infinite; }
+        .a-print__head { position: absolute; left: 14px; bottom: 10px; width: 16px; height: 16px; animation: aHead 6s linear infinite; }
+        .a-print__head::before { content: ''; position: absolute; left: 0; top: 0; width: 16px; height: 10px; border-radius: 3px; background: linear-gradient(180deg, #e5e7eb, #94a3b8); }
+        .a-print__head::after { content: ''; position: absolute; left: 4px; top: 10px; width: 8px; height: 6px; background: #cbd5e1; clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%); }
+        .a-print__head b { position: absolute; left: 5px; bottom: -4px; width: 6px; height: 6px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px 2px rgba(251, 146, 60, .8); animation: aHot .5s ease-in-out infinite alternate; }
+        @keyframes aHot { to { opacity: .45; } }
+        @keyframes aHead { 0% { transform: translate(0, 0); } 15% { transform: translate(76px, 0); } 18% { transform: translate(76px, -7px); } 33% { transform: translate(0, -7px); } 36% { transform: translate(0, -14px); } 51% { transform: translate(76px, -14px); } 54% { transform: translate(76px, -21px); } 69% { transform: translate(0, -21px); } 72% { transform: translate(0, -28px); } 87% { transform: translate(76px, -28px); } 93% { transform: translate(76px, -44px); } 100% { transform: translate(0, 0); } }
+        @keyframes aRail { 0%, 15% { transform: translateY(0); } 18%, 33% { transform: translateY(-7px); } 36%, 51% { transform: translateY(-14px); } 54%, 69% { transform: translateY(-21px); } 72%, 87% { transform: translateY(-28px); } 93% { transform: translateY(-44px); } 100% { transform: translateY(0); } }
+        @keyframes aL1 { 0% { transform: scaleX(0); opacity: 1; } 15%, 93% { transform: scaleX(1); opacity: 1; } 99% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
+        @keyframes aL2 { 0%, 18% { transform: scaleX(0); opacity: 1; } 33%, 93% { transform: scaleX(1); opacity: 1; } 99% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
+        @keyframes aL3 { 0%, 36% { transform: scaleX(0); opacity: 1; } 51%, 93% { transform: scaleX(1); opacity: 1; } 99% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
+        @keyframes aL4 { 0%, 54% { transform: scaleX(0); opacity: 1; } 69%, 93% { transform: scaleX(1); opacity: 1; } 99% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
+        @keyframes aL5 { 0%, 72% { transform: scaleX(0); opacity: 1; } 87%, 93% { transform: scaleX(1); opacity: 1; } 99% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
+
+        /* 03 · Ruta de aprendizaje */
+        .a-learn { position: relative; width: 150px; height: 64px; align-self: end; margin-bottom: 10px; }
+        .a-learn__track { position: absolute; left: 14px; right: 14px; top: 13px; height: 2px; background: rgba(250, 204, 21, 0.18); border-radius: 2px; }
+        .a-learn__fill { position: absolute; inset: 0; background: #facc15; box-shadow: 0 0 10px rgba(250, 204, 21, .7); transform-origin: left; animation: aFill 5s ease-in-out infinite; }
+        .a-learn__step { position: absolute; top: 0; width: 60px; margin-left: -30px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .a-learn__step.s1 { left: 14px; } .a-learn__step.s2 { left: 75px; } .a-learn__step.s3 { left: 136px; }
+        .a-learn__step b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: transparent; background: #0d121b; border: 1.5px solid rgba(250, 204, 21, 0.45); }
+        .a-learn__step small { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; }
+        .a-learn__step.s1 b { animation: aS1 5s ease infinite; } .a-learn__step.s1 small { animation: aT1 5s ease infinite; }
+        .a-learn__step.s2 b { animation: aS2 5s ease infinite; } .a-learn__step.s2 small { animation: aT2 5s ease infinite; }
+        .a-learn__step.s3 b { animation: aS3 5s ease infinite; } .a-learn__step.s3 small { animation: aT3 5s ease infinite; }
+        @keyframes aFill { 0%, 8% { transform: scaleX(0); opacity: 1; } 35%, 38% { transform: scaleX(.5); opacity: 1; } 65%, 92% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+        @keyframes aS1 { 0%, 4% { background: #0d121b; color: transparent; transform: scale(1); } 8% { transform: scale(1.2); } 11%, 92% { background: #facc15; color: #111827; transform: scale(1); } 100% { background: #0d121b; color: transparent; } }
+        @keyframes aS2 { 0%, 35% { background: #0d121b; color: transparent; transform: scale(1); } 39% { transform: scale(1.2); } 42%, 92% { background: #facc15; color: #111827; transform: scale(1); } 100% { background: #0d121b; color: transparent; } }
+        @keyframes aS3 { 0%, 65% { background: #0d121b; color: transparent; transform: scale(1); } 69% { transform: scale(1.25); box-shadow: 0 0 0 6px rgba(250, 204, 21, .15); } 72%, 92% { background: #facc15; color: #111827; transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); } 100% { background: #0d121b; color: transparent; } }
+        @keyframes aT1 { 0%, 6% { color: #94a3b8; } 11%, 92% { color: #fde68a; } 100% { color: #94a3b8; } }
+        @keyframes aT2 { 0%, 37% { color: #94a3b8; } 42%, 92% { color: #fde68a; } 100% { color: #94a3b8; } }
+        @keyframes aT3 { 0%, 67% { color: #94a3b8; } 72%, 92% { color: #fde68a; } 100% { color: #94a3b8; } }
+
+        /* 04 · Desarrollo de Software: tarjeta estilo terminal */
+        @property --svc-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+        .svc-card--code { border: 1px solid transparent;
+            background: linear-gradient(180deg, #0f141d, #0a0d14) padding-box,
+                conic-gradient(from var(--svc-a), rgba(250, 204, 21, 0.15) 0 60%, #facc15 78%, #fff3c9 82%, rgba(250, 204, 21, 0.15) 96%) border-box;
+            animation: svcBorde 6s linear infinite; }
+        @keyframes svcBorde { to { --svc-a: 360deg; } }
+        .svc-card--code::after { background: repeating-linear-gradient(0deg, rgba(250, 204, 21, 0.05) 0 1px, transparent 1px 4px); }
+        .svc-card--code:hover, .svc-card--code:focus-within { border-color: transparent; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+        .svc-card--code h3 .mono { color: #facc15; font-size: .9em; margin-right: 4px; }
+        .svc-card--code .svc-tags li { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 500; border-radius: 6px; background: rgba(250, 204, 21, 0.06); }
+        .svc-card--code .svc-btn { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; border-radius: 8px; }
+        .svc-stage--term { display: block; place-items: normal; background: #06080d; border-color: rgba(250, 204, 21, 0.22); text-align: left; }
+        .term__bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-bottom: 1px solid rgba(250, 204, 21, 0.12); background: rgba(255, 255, 255, 0.03); }
+        .term__bar i { width: 8px; height: 8px; border-radius: 50%; background: #f87171; }
+        .term__bar i:nth-child(2) { background: #facc15; } .term__bar i:nth-child(3) { background: #4ade80; }
+        .term__bar span { margin-left: auto; font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: rgba(250, 204, 21, 0.75); letter-spacing: .04em; }
+        .term__body { padding: 10px 12px; font: 500 11px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #e5e7eb; }
+        .term__ln { display: flex; align-items: center; white-space: nowrap; }
+        .term__ln > u { text-decoration: none; width: 2ch; color: #475569; flex: none; }
+        .tw { display: inline-block; overflow: hidden; vertical-align: bottom; width: 0; box-sizing: content-box; border-right: 2px solid transparent; }
+        .tw em { font-style: normal; } .tw .k { color: #c4b5fd; } .tw .f { color: #facc15; } .tw .s { color: #86efac; } .tw .ok { color: #4ade80; font-weight: 700; }
+        .tw.t1 { animation: aT1w 7s steps(19, end) infinite; }
+        .tw.t2 { animation: aT2w 7s steps(17, end) infinite; }
+        .tw.t3 { animation: aT3w 7s steps(10, end) infinite; }
+        @keyframes aT1w { 0% { width: 0; opacity: 1; border-right-color: #facc15; } 19.9% { border-right-color: #facc15; } 20%, 92% { width: 19ch; opacity: 1; border-right-color: transparent; } 100% { width: 19ch; opacity: 0; border-right-color: transparent; } }
+        @keyframes aT2w { 0%, 26% { width: 0; opacity: 1; border-right-color: transparent; } 26.5%, 43.9% { border-right-color: #facc15; } 44%, 92% { width: 17ch; opacity: 1; border-right-color: transparent; } 100% { width: 17ch; opacity: 0; border-right-color: transparent; } }
+        @keyframes aT3w { 0%, 52% { width: 0; opacity: 1; } 62%, 92% { width: 10ch; opacity: 1; } 100% { width: 10ch; opacity: 0; } }
+        .term__caret { width: 2px; height: 14px; background: #facc15; animation: aCaret 1s steps(2, start) infinite, aCaretOn 7s step-end infinite; }
+        @keyframes aCaretOn { 0% { opacity: 0; } 52% { opacity: 1; } 96% { opacity: 0; } }
+        @keyframes aCaret { to { visibility: hidden; } }
+
+        /* entrada escalonada */
+        @keyframes svcIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+        .svc-reveal:not(.visible) .svc-card { opacity: 0; }
+        .svc-reveal.visible .svc-card { animation: svcIn .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+        .svc-reveal.visible .svc-card:nth-child(2) { animation-delay: .1s; }
+        .svc-reveal.visible .svc-card:nth-child(3) { animation-delay: .2s; }
+        .svc-reveal.visible .svc-card--code { animation: svcIn .7s cubic-bezier(.2, .7, .2, 1) .3s backwards, svcBorde 6s linear infinite; }
+
+        /* Casos de éxito */
+        #casos-particles { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; }
+        .case-shot { position: relative; display: block; border-radius: 14px; overflow: hidden; background: #05070b; border: 1px solid rgba(250, 204, 21, 0.22); box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9); }
+        .case-shot__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #111722; border-bottom: 1px solid rgba(250, 204, 21, 0.12); }
+        .case-shot__bar i { width: 9px; height: 9px; border-radius: 50%; background: #f87171; flex: none; }
+        .case-shot__bar i:nth-child(2) { background: #facc15; } .case-shot__bar i:nth-child(3) { background: #4ade80; }
+        .case-shot__bar span { margin: 0 auto; padding: 3px 14px; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 999px; background: rgba(255, 255, 255, 0.06); font: 500 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #cbd5e1; }
+        .case-live { display: inline-flex; align-items: center; gap: 6px; flex: none; font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #4ade80; }
+        .case-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: caseLive 2s ease-out infinite; }
+        @keyframes caseLive { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); } }
+        .case-shot__view { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0f17; }
+        .case-shot__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+        /* Recorrer el sitio completo al pasar el mouse */
+        .case-pan img { transition: object-position 1.1s cubic-bezier(.45, 0, .55, 1); }
+        .case-shot:hover .case-pan img, .case-shot:focus-visible .case-pan img { object-position: 50% 100%; transition-duration: var(--pan, 6s); }
+        .case-hint { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #111827; background: rgba(250, 204, 21, 0.92); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+        .case-shot:hover .case-hint, .case-shot:focus-visible .case-hint { opacity: 0; transform: translateY(6px); }
+        .case-zoom img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+        .case-shot:hover .case-zoom img, .case-shot:focus-visible .case-zoom img { transform: scale(1.04); }
+        /* Godbinder: escena de marca y, al pasar el mouse, la portada */
+        .case-swap img { transition: opacity .7s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+        .case-swap__alt { opacity: 0; }
+        .case-shot:hover .case-swap__alt, .case-shot:focus-visible .case-swap__alt { opacity: 1; }
+        .case-shot:hover .case-swap img:first-child { transform: scale(1.05); }
+        /* En celular (sin mouse) se animan solos */
+        @media (hover: none) {
+            .case-pan img { animation: casePan var(--pan-loop, 16s) ease-in-out infinite alternate; }
+            .case-swap__alt { animation: caseSwap 9s ease-in-out infinite; }
+            .case-hint { display: none; }
+        }
+        @keyframes casePan { 0%, 12% { object-position: 50% 0%; } 88%, 100% { object-position: 50% 100%; } }
+        @keyframes caseSwap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            .case-pan img, .case-swap__alt, .case-live::before { animation: none !important; transition: none !important; }
+        }
+        .case-shot:focus-visible { outline: 2px solid #facc15; outline-offset: 3px; }
+
+        .case-star { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; padding: 18px; border-radius: 22px; margin-bottom: 28px;
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.10), rgba(17, 24, 39, 0.85) 40%); border: 1px solid rgba(250, 204, 21, 0.45);
+            box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.08), 0 30px 70px -30px rgba(250, 204, 21, 0.35); }
+        @media (min-width: 900px) { .case-star { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; padding: 26px; } }
+        .case-shot--star { border-color: rgba(250, 204, 21, 0.5); }
+        .case-star__info { text-align: left; padding: 4px 6px 6px; }
+        .case-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #111827; background: linear-gradient(135deg, #fde68a, #facc15); box-shadow: 0 6px 20px -6px rgba(250, 204, 21, 0.7); }
+        .case-star__name { margin-top: 14px; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.05; color: #fff; letter-spacing: -.01em; }
+        .case-star__tag { margin-top: 6px; font-size: 1.1rem; font-weight: 600; color: #facc15; }
+        .case-star__desc { margin-top: 12px; color: #cbd5e1; line-height: 1.6; }
+        .case-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 16px; }
+        .case-stats li { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(250, 204, 21, 0.18); }
+        .case-stats b { display: block; font-size: 1.15rem; font-weight: 800; color: #fff; line-height: 1.2; }
+        .case-stats span { font-size: 12px; color: #94a3b8; }
+        .case-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+        .case-chips li { font-size: 12px; font-weight: 600; color: #fde68a; padding: 4px 10px; border-radius: 999px; background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.2); }
+        .case-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; font-weight: 800; color: #111827; background: linear-gradient(135deg, #fde68a, #facc15 45%, #eab308); box-shadow: 0 12px 30px -12px rgba(250, 204, 21, 0.75); transition: transform .25s ease, box-shadow .25s ease; }
+        .case-btn:hover, .case-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 38px -12px rgba(250, 204, 21, 0.9); outline: none; }
+
+        .case-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+        @media (min-width: 768px) { .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .case-card { display: flex; flex-direction: column; padding: 14px; border-radius: 18px; text-align: left; background: rgba(17, 24, 39, 0.8); backdrop-filter: blur(8px); border: 1px solid rgba(250, 204, 21, 0.2); transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
+        .case-card:hover, .case-card:focus-within { border-color: rgba(250, 204, 21, 0.55); transform: translateY(-4px); box-shadow: 0 24px 50px -24px rgba(250, 204, 21, 0.3); }
+        .case-card__body { display: flex; flex-direction: column; flex: 1; padding: 18px 6px 4px; }
+        .case-type { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(250, 204, 21, 0.85); }
+        .case-card h3 { margin-top: 6px; font-size: 1.35rem; font-weight: 800; color: #fff; }
+        .case-card p { margin-top: 6px; color: #cbd5e1; line-height: 1.55; font-size: .95rem; }
+        .case-link { margin-top: auto; padding-top: 14px; align-self: flex-start; font: 600 13px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #facc15; }
+        .case-link span { display: inline-block; transition: transform .25s ease; }
+        .case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .case-link:hover span { transform: translate(2px, -2px); }
+        .case-cta { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .case-cta p { color: #e5e7eb; font-size: 1.1rem; font-weight: 600; }
+
+        /* Botón a la tienda (galería) */
+        .store-cta { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+        .store-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; font-weight: 800; font-size: 1.1rem; color: #111827;
+            background: linear-gradient(135deg, #fde68a, #facc15 45%, #eab308); box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.6), 0 14px 36px -12px rgba(250, 204, 21, 0.75);
+            transition: transform .25s ease, box-shadow .25s ease; }
+        .store-btn svg { width: 22px; height: 22px; }
+        .store-btn__arrow { transition: transform .25s ease; }
+        .store-btn:hover, .store-btn:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 1px #fde68a, 0 20px 44px -12px rgba(250, 204, 21, 0.9); outline: none; }
+        .store-btn:hover .store-btn__arrow { transform: translateX(5px); }
+        .store-cta__note { color: #94a3b8; font-size: .95rem; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .svc-reveal .svc-card, .svc-reveal.visible .svc-card, .svc-reveal.visible .svc-card--code { animation: none; opacity: 1; }
+            .svc-card, .svc-card::before, .svc-card::after, .store-btn { transition: none; }
+            .svc-stage * { animation: none !important; }
+            .tw.t1 { width: 19ch; } .tw.t2 { width: 17ch; } .tw.t3 { width: 10ch; } .term__caret { opacity: 1; }
+            .a-cube__box { transform: rotateX(-24deg) rotateY(35deg); }
+            .a-learn__step b { background: #facc15; color: #111827; }
+            .a-learn__fill { transform: none; }
+        }
+
         /* Scrollbar para modales */
         .modal-content::-webkit-scrollbar { width: 8px; }
         .modal-content::-webkit-scrollbar-track { background: rgba(17, 24, 39, 0.5); border-radius: 4px; }
@@ -302,7 +540,8 @@
         <div id="particles-js"></div>
         <div class="content-container hero-content">
             <div id="three-container"></div>
-            <h1 class="text-5xl md:text-7xl font-extrabold text-yellow-400 mb-4 glow-text">3DS.cl</h1>
+            <h1 class="sr-only">3DS.cl: si puedes imaginarlo, podemos imprimirlo</h1>
+            <div class="hero-spacer" aria-hidden="true"></div>
             <div class="typing-container mb-8">
                 <span id="typing-text" class="gradient-text text-2xl md:text-4xl"></span>
             </div>
@@ -313,46 +552,162 @@
     </section>
 
     <!-- Servicios -->
-    <section id="servicios" class="py-16 bg-gray-800 grid-pattern relative">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center text-yellow-400 mb-12 glow-text fade-in">Nuestros Servicios</h2>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 stagger-in">
-                <div class="tech-card p-6 rounded-lg shadow-lg text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-400/20 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-8 w-8 text-yellow-400">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
-                        </svg>
+    <section id="servicios" class="svc-sec py-20 bg-gray-800 grid-pattern relative overflow-hidden">
+        <div class="svc-glow" aria-hidden="true"></div>
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-14 fade-in">
+                <span class="svc-eyebrow">Lo que hacemos</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-yellow-400 glow-text mt-4">Nuestros Servicios</h2>
+                <p class="svc-lead">De la idea al objeto: diseñamos, imprimimos, enseñamos y programamos.</p>
+            </div>
+            <div class="svc-grid svc-reveal">
+                <article class="svc-card">
+                    <div class="svc-stage" aria-hidden="true">
+                        <span class="svc-num">01</span>
+                        <div class="a-cube">
+                            <div class="a-cube__box"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <span class="a-cube__dim"><b>40 mm</b></span>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-semibold text-yellow-400 mb-2">Modelado 3D</h3>
-                    <p>Creamos diseños únicos para ti.</p>
-                </div>
-                <div class="tech-card p-6 rounded-lg shadow-lg text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-400/20 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-8 w-8 text-yellow-400">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z" />
-                        </svg>
+                    <h3>Modelado 3D</h3>
+                    <p>Tu idea, boceto o foto convertida en un modelo 3D listo para fabricar.</p>
+                    <ul class="svc-tags"><li>Piezas a medida</li><li>Logos y figuras</li><li>Archivos STL</li></ul>
+                    <a class="svc-btn" href="https://tienda.3ds.cl/#estudio">Ver modelado <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="svc-card">
+                    <div class="svc-stage" aria-hidden="true">
+                        <span class="svc-num">02</span>
+                        <div class="a-print">
+                            <span class="a-print__bed"></span>
+                            <span class="a-print__l p1"></span><span class="a-print__l p2"></span><span class="a-print__l p3"></span><span class="a-print__l p4"></span><span class="a-print__l p5"></span>
+                            <span class="a-print__rail"></span>
+                            <span class="a-print__head"><b></b></span>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-semibold text-yellow-400 mb-2">Impresión 3D Personalizada</h3>
-                    <p>Imprimimos con PLA, PETG, TPU y ABS.</p>
-                </div>
-                <div class="tech-card p-6 rounded-lg shadow-lg text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-400/20 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                        </svg>
+                    <h3>Impresión 3D Personalizada</h3>
+                    <p>Piezas funcionales y decorativas, capa a capa, con terminación profesional.</p>
+                    <ul class="svc-tags"><li>PLA</li><li>PETG</li><li>TPU</li><li>ABS</li></ul>
+                    <a class="svc-btn" href="https://tienda.3ds.cl/">Ir a la tienda <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="svc-card">
+                    <div class="svc-stage" aria-hidden="true">
+                        <span class="svc-num">03</span>
+                        <div class="a-learn">
+                            <span class="a-learn__track"><span class="a-learn__fill"></span></span>
+                            <span class="a-learn__step s1"><b>✓</b><small>Modela</small></span>
+                            <span class="a-learn__step s2"><b>✓</b><small>Prepara</small></span>
+                            <span class="a-learn__step s3"><b>✓</b><small>Imprime</small></span>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-semibold text-yellow-400 mb-2">Robótica Aplicada</h3>
-                    <p>Detección de casas y bebés en peligro.</p>
-                </div>
-                <div class="tech-card p-6 rounded-lg shadow-lg text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-400/20 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-8 w-8 text-yellow-400">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
-                        </svg>
+                    <h3>Cursos</h3>
+                    <p>Aprende a modelar e imprimir en 3D desde cero, con práctica real.</p>
+                    <ul class="svc-tags"><li>Modelado</li><li>Impresión 3D</li><li>Desde cero</li></ul>
+                    <a class="svc-btn" href="https://wa.me/56999917833?text=Hola%203DS%2C%20me%20interesan%20los%20cursos%20de%203D" target="_blank" rel="noopener">Quiero aprender <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="svc-card svc-card--code">
+                    <div class="svc-stage svc-stage--term" aria-hidden="true">
+                        <div class="term__bar"><i></i><i></i><i></i><span>// 04</span></div>
+                        <div class="term__body">
+                            <div class="term__ln"><u>1</u><span class="tw t1">app = <em class="f">crear</em>(<em class="s">"idea"</em>)</span></div>
+                            <div class="term__ln"><u>2</u><span class="tw t2">app.<em class="f">automatizar</em>()</span></div>
+                            <div class="term__ln"><u>3</u><span class="tw t3"><em class="k">deploy</em>: <em class="ok">ok</em></span><b class="term__caret"></b></div>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-semibold text-yellow-400 mb-2">Cursos</h3>
-                    <p>Te guiamos en el arte del 3D.</p>
+                    <h3><span class="mono">&lt;/&gt;</span> Desarrollo de Software</h3>
+                    <p>Webs, apps y sistemas a medida para automatizar y hacer crecer tu negocio.</p>
+                    <ul class="svc-tags"><li>#web</li><li>#apps</li><li>#automatización</li></ul>
+                    <a class="svc-btn" href="#casos">&gt; ver proyectos <span aria-hidden="true">↓</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de éxito: desarrollo de software -->
+    <section id="casos" class="py-20 radial-background grid-pattern relative">
+        <div id="casos-particles"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-14 fade-in">
+                <span class="svc-eyebrow">Desarrollo de software</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-yellow-400 glow-text mt-4">Casos de Éxito</h2>
+                <p class="svc-lead">Apps y sitios que diseñamos y programamos de punta a punta. Están en vivo: pruébalos.</p>
+            </div>
+
+            <!-- Proyecto estrella -->
+            <article class="case-star fade-in">
+                <a class="case-shot case-shot--star" href="https://godbinder.com/" target="_blank" rel="noopener" aria-label="Abrir godbinder.com">
+                    <span class="case-shot__bar"><i></i><i></i><i></i><span>godbinder.com</span><em class="case-live">En vivo</em></span>
+                    <span class="case-shot__view case-swap"><img src="img/Casos/godbinder-escena.webp" alt="Escena de Godbinder: la mascota con lentes sobre el logo en 3D" loading="lazy" width="960" height="600"><img class="case-swap__alt" src="img/Casos/godbinder.webp" alt="" loading="lazy" width="960" height="600"></span>
+                </a>
+                <div class="case-star__info">
+                    <span class="case-badge">★ Proyecto estrella</span>
+                    <h3 class="case-star__name">Godbinder</h3>
+                    <p class="case-star__tag">La app para coleccionistas de cartas TCG.</p>
+                    <p class="case-star__desc">Escanea cartas en ráfaga, ordénalas en carpetas idénticas a las tuyas y truekéalas con coleccionistas cerca de ti. Incluye mazos con estadísticas, lista de deseos y mapa de tiendas y torneos.</p>
+                    <ul class="case-stats">
+                        <li><b>15</b><span>juegos TCG</span></li>
+                        <li><b>Android</b><span>en Google Play</span></li>
+                        <li><b>Chile</b><span>hecho acá</span></li>
+                    </ul>
+                    <ul class="case-chips"><li>Escáner de cartas</li><li>Carpetas y mazos</li><li>Trueke</li><li>Mapa TCG</li></ul>
+                    <a class="case-btn" href="https://godbinder.com/" target="_blank" rel="noopener">Visitar godbinder.com <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
                 </div>
+            </article>
+
+            <!-- Resto de proyectos -->
+            <div class="case-grid">
+                <article class="case-card fade-in">
+                    <a class="case-shot" href="https://verticelegal.cl/" target="_blank" rel="noopener" aria-label="Abrir verticelegal.cl">
+                        <span class="case-shot__bar"><i></i><i></i><i></i><span>verticelegal.cl</span><em class="case-live">En vivo</em></span>
+                        <span class="case-shot__view case-pan" style="--pan:7s"><img src="img/Casos/vertice-full.webp" alt="Sitio web de Vértice Legal" loading="lazy" width="720" height="2250"></span><span class="case-hint">↕ Recorre el sitio</span>
+                    </a>
+                    <div class="case-card__body">
+                        <span class="case-type">Sitio corporativo · Herramientas</span>
+                        <h3>Vértice Legal</h3>
+                        <p>Estudio jurídico boutique en protección de datos y compliance. Sitio con herramientas gratuitas, como un dashboard de multas y un autodiagnóstico.</p>
+                        <a class="case-link" href="https://verticelegal.cl/" target="_blank" rel="noopener">verticelegal.cl <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
+                    </div>
+                </article>
+                <article class="case-card fade-in">
+                    <a class="case-shot" href="https://sendit.3ds.cl/" target="_blank" rel="noopener" aria-label="Abrir sendit.3ds.cl">
+                        <span class="case-shot__bar"><i></i><i></i><i></i><span>sendit.3ds.cl</span><em class="case-live">En vivo</em></span>
+                        <span class="case-shot__view case-pan" style="--pan:4s"><img src="img/Casos/sendit-full.webp" alt="Sitio de la app Send it!" loading="lazy" width="720" height="1328"></span><span class="case-hint">↕ Recorre el sitio</span>
+                    </a>
+                    <div class="case-card__body">
+                        <span class="case-type">App móvil · Android</span>
+                        <h3>Send it!</h3>
+                        <p>App para riders de snowboard, skate y surf: registra cada truco, guarda el clip y sigue tu progresión, incluso sin señal.</p>
+                        <a class="case-link" href="https://sendit.3ds.cl/" target="_blank" rel="noopener">sendit.3ds.cl <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
+                    </div>
+                </article>
+                <article class="case-card fade-in">
+                    <a class="case-shot" href="https://vichuquenservicios.cl/" target="_blank" rel="noopener" aria-label="Abrir vichuquenservicios.cl">
+                        <span class="case-shot__bar"><i></i><i></i><i></i><span>vichuquenservicios.cl</span><em class="case-live">En vivo</em></span>
+                        <span class="case-shot__view case-pan" style="--pan:7s"><img src="img/Casos/vichuquen-full.webp" alt="Sitio web de Vichuquén Servicios" loading="lazy" width="720" height="2250"></span><span class="case-hint">↕ Recorre el sitio</span>
+                    </a>
+                    <div class="case-card__body">
+                        <span class="case-type">Sitio para empresa</span>
+                        <h3>Vichuquén Servicios</h3>
+                        <p>Control de plagas con más de 30 años de experiencia. Servicios, forma de trabajo y presupuesto directo para hogares y empresas.</p>
+                        <a class="case-link" href="https://vichuquenservicios.cl/" target="_blank" rel="noopener">vichuquenservicios.cl <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
+                    </div>
+                </article>
+                <article class="case-card fade-in">
+                    <a class="case-shot" href="https://nipon.3ds.cl/" target="_blank" rel="noopener" aria-label="Abrir nipon.3ds.cl">
+                        <span class="case-shot__bar"><i></i><i></i><i></i><span>nipon.3ds.cl</span><em class="case-live">En vivo</em></span>
+                        <span class="case-shot__view case-zoom"><img src="img/Casos/nipon.webp" alt="Partida de かな Match: un hiragana arriba y su pareja en katakana abajo" loading="lazy" width="960" height="600"></span>
+                    </a>
+                    <div class="case-card__body">
+                        <span class="case-type">Juego web educativo</span>
+                        <h3>かな Match</h3>
+                        <p>Aprende hiragana y katakana jugando: encuentra la pareja de cada kana contra el reloj, con modo caligrafía y audio.</p>
+                        <a class="case-link" href="https://nipon.3ds.cl/" target="_blank" rel="noopener">nipon.3ds.cl <span aria-hidden="true">&#8599;&#xFE0E;</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="case-cta fade-in">
+                <p>¿Tienes una idea de app o sitio web?</p>
+                <a class="store-btn" href="https://wa.me/56999917833?text=Hola%203DS%2C%20quiero%20cotizar%20un%20desarrollo%20de%20software" target="_blank" rel="noopener">Conversemos tu proyecto <span class="store-btn__arrow" aria-hidden="true">→</span></a>
             </div>
         </div>
     </section>
@@ -384,8 +739,13 @@
                     <p class="text-center">🗺️ <span class="text-yellow-400 font-semibold">ESCALAS NORTE</span> ⚒️<br><span class="gradient-text text-base">ORIENTACIÓN Y MEDICIÓN EN TUS HALLAZGOS</span></p>
                 </a>
             </div>
-            <div class="text-center mt-12">
-                <a href="https://tienda.3ds.cl/#coleccion" class="epic-button">Ver toda la tienda</a>
+            <div class="store-cta fade-in">
+                <a href="https://tienda.3ds.cl/" class="store-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
+                    Ir a la Tienda
+                    <span class="store-btn__arrow" aria-hidden="true">→</span>
+                </a>
+                <p class="store-cta__note">Llaveros, trofeos, mascotas en 3D y más, listos para pedir.</p>
             </div>
         </div>
     </section>
@@ -507,7 +867,7 @@
                 </ul>
 
                 <h3 class="text-yellow-400 font-semibold text-base mt-4">2. Servicios y Productos</h3>
-                <p>3Dimension Solutions SpA ofrece servicios de modelado 3D, impresión 3D personalizada con diversos materiales (PLA, PETG, TPU, ABS), robótica aplicada y desarrollo de software a medida.</p>
+                <p>3Dimension Solutions SpA ofrece servicios de modelado 3D, impresión 3D personalizada con diversos materiales (PLA, PETG, TPU, ABS), desarrollo de software a medida y cursos de 3D.</p>
 
                 <h3 class="text-yellow-400 font-semibold text-base mt-4">3. Política de Reembolso (Productos 3D)</h3>
                 <p>Nuestra prioridad es la calidad de nuestros servicios. Ofrecemos una <strong>garantía y política de reembolso de 30 días</strong> desde la fecha de entrega para todos nuestros productos impresos en 3D que presenten defectos de fabricación demostrables o que no cumplan con las especificaciones técnicas acordadas. Los reembolsos no aplican por desgaste normal o mal uso del producto por parte del cliente.</p>
@@ -629,6 +989,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             initParticles('particles-js');
             initParticles('collab-particles');
+            initParticles('casos-particles');
             initParticles('particles-benjamin');
             initParticles('particles-marco');
             initParticles('navbar-particles');
@@ -637,81 +998,327 @@
             updateNavbarBackground();
         });
 
-        // Configuración de Three.js
-        let scene, camera, renderer, cube;
-        function init() {
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(75, 300/300, 0.1, 1000);
-            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-            renderer.setSize(300, 300);
+        // Figura 3D del hero: partículas doradas que se transforman entre formas y reaccionan al mouse.
+        // El lienzo cubre toda la portada, así la figura puede crecer y "salir" hacia ti sin cortarse.
+        (function initHero3D() {
+            const box = document.getElementById('three-container');
+            const hero = document.getElementById('inicio');
+            if (!box || !hero || !window.THREE) return;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const touchOnly = window.matchMedia('(hover: none)').matches && !reduce;
+            const N = 1800, DIST = 4.5;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
+            camera.position.z = DIST;
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             renderer.setClearColor(0x000000, 0);
-            document.getElementById('three-container').appendChild(renderer.domElement);
+            renderer.domElement.className = 'hero3d-canvas';
+            hero.appendChild(renderer.domElement);
 
-            const geometry = new THREE.BoxGeometry(1, 1, 1);
-            const material = new THREE.MeshBasicMaterial({ color: 0xfacc15, wireframe: true });
-            cube = new THREE.Mesh(geometry, material);
-            scene.add(cube);
-            camera.position.z = 3;
+            // Encuadre: el origen 3D queda justo en el centro del cuadro de la figura
+            let W = 1, H = 1, cx = 0, cy = 0, ppu = 90;
+            function layout() {
+                const hr = hero.getBoundingClientRect(), br = box.getBoundingClientRect();
+                W = Math.max(1, Math.round(hr.width)); H = Math.max(1, Math.round(hr.height));
+                renderer.setSize(W, H);
+                cx = br.left - hr.left + br.width / 2; cy = br.top - hr.top + br.height / 2;
+                const fullW = 2 * Math.max(cx, W - cx), fullH = 2 * Math.max(cy, H - cy);
+                ppu = br.width / 3.3; // píxeles por unidad 3D en el plano de la figura
+                camera.fov = 2 * Math.atan(fullH / (2 * DIST * ppu)) * 180 / Math.PI;
+                camera.aspect = fullW / fullH;
+                camera.setViewOffset(fullW, fullH, fullW / 2 - cx, fullH / 2 - cy, W, H);
+                camera.updateProjectionMatrix();
+            }
+            layout();
+            window.addEventListener('resize', layout);
+            window.addEventListener('load', layout);
+            if ('ResizeObserver' in window) new ResizeObserver(layout).observe(hero);
 
-            document.addEventListener('mousemove', onMouseMove, false);
-            animate();
-        }
+            // Sprite suave para que cada partícula brille
+            const spr = document.createElement('canvas');
+            spr.width = spr.height = 64;
+            const g = spr.getContext('2d');
+            const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grd.addColorStop(0, 'rgba(255,255,255,1)');
+            grd.addColorStop(0.25, 'rgba(255,240,190,.9)');
+            grd.addColorStop(0.6, 'rgba(250,204,21,.25)');
+            grd.addColorStop(1, 'rgba(250,204,21,0)');
+            g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+            const sprite = new THREE.CanvasTexture(spr);
 
-        function onMouseMove(event) {
-            const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-            const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-            cube.rotation.y = mouseX * Math.PI;
-            cube.rotation.x = mouseY * Math.PI;
+            // ---- Formas (cada una devuelve N posiciones) ----
+            const rnd = (a, b) => a + Math.random() * (b - a);
+            function fromSegments(segs, n, jitter) {
+                const out = new Float32Array(n * 3);
+                const lens = segs.map(s => Math.hypot(s[3] - s[0], s[4] - s[1], s[5] - s[2]));
+                const total = lens.reduce((a, b) => a + b, 0);
+                for (let i = 0; i < n; i++) {
+                    let r = Math.random() * total, k = 0;
+                    while (r > lens[k] && k < lens.length - 1) { r -= lens[k]; k++; }
+                    const s = segs[k], t = r / lens[k];
+                    out[i * 3] = s[0] + (s[3] - s[0]) * t + rnd(-jitter, jitter);
+                    out[i * 3 + 1] = s[1] + (s[4] - s[1]) * t + rnd(-jitter, jitter);
+                    out[i * 3 + 2] = s[2] + (s[5] - s[2]) * t + rnd(-jitter, jitter);
+                }
+                return out;
+            }
+            function edgesOf(geo) {
+                const e = new THREE.EdgesGeometry(geo).attributes.position.array, segs = [];
+                for (let i = 0; i < e.length; i += 6) segs.push([e[i], e[i + 1], e[i + 2], e[i + 3], e[i + 4], e[i + 5]]);
+                return segs;
+            }
+            function segsToLines(segs) {
+                const g2 = new THREE.BufferGeometry();
+                g2.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segs.flat()), 3));
+                return g2;
+            }
+            function cube() {
+                const segs = edgesOf(new THREE.BoxGeometry(1.45, 1.45, 1.45));
+                const out = fromSegments(segs, Math.floor(N * 0.8), 0.006);
+                const all = new Float32Array(N * 3); all.set(out);
+                for (let i = out.length / 3; i < N; i++) { // relleno tenue en las caras
+                    const ax = Math.floor(Math.random() * 3), sg = Math.random() < 0.5 ? -0.725 : 0.725;
+                    const p = [rnd(-0.725, 0.725), rnd(-0.725, 0.725), rnd(-0.725, 0.725)]; p[ax] = sg;
+                    all.set(p, i * 3);
+                }
+                return { pos: all, lines: segsToLines(segs) };
+            }
+            function icosa() {
+                const segs = edgesOf(new THREE.IcosahedronGeometry(1.15, 0));
+                return { pos: fromSegments(segs, N, 0.008), lines: segsToLines(segs) };
+            }
+            function galaxy() { // galaxia espiral: núcleo brillante, 2 brazos, polvo y estrellas sueltas
+                const out = new Float32Array(N * 3), colr = new Float32Array(N * 3), w = new Float32Array(N);
+                const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+                const cCore = new THREE.Color('#fff7e0'), cIn = new THREE.Color('#ffe7a0'), cMid = new THREE.Color('#facc15'),
+                      cOut = new THREE.Color('#f59e0b'), cDust = new THREE.Color('#6b4f0a'), cHalo = new THREE.Color('#a8861c');
+                for (let i = 0; i < N; i++) {
+                    const u = i / N; let x, y, z, r, c;
+                    if (u < 0.13) { // núcleo
+                        r = Math.abs(gauss()) * 0.2; const a = Math.random() * Math.PI * 2;
+                        x = Math.cos(a) * r; z = Math.sin(a) * r; y = gauss() * 0.07 * (1 - r * 2);
+                        c = cCore.clone().lerp(cIn, r / 0.25);
+                    } else if (u < 0.82) { // 4 brazos (2 principales + 2 secundarios) en espiral logarítmica
+                        r = 0.12 + Math.pow(Math.random(), 0.8) * 1.45;
+                        const k = i % 7, arm = k < 5 ? (k % 2) * Math.PI : Math.PI / 2 + (k % 2) * Math.PI;
+                        const a = arm + Math.log(1 + r * 4) * 3.5 + gauss() * (k < 5 ? 0.26 : 0.18) * (1.3 - r / 1.6);
+                        const off = gauss() * 0.085 * (0.35 + r);
+                        x = Math.cos(a) * (r + off); z = Math.sin(a) * (r + off); y = gauss() * 0.035;
+                        const q = r / 1.55; c = q < 0.45 ? cIn.clone().lerp(cMid, q / 0.45) : cMid.clone().lerp(cOut, (q - 0.45) / 0.55);
+                    } else if (u < 0.94) { // polvo entre los brazos
+                        r = Math.sqrt(Math.random()) * 1.5; const a = Math.random() * Math.PI * 2;
+                        x = Math.cos(a) * r; z = Math.sin(a) * r; y = gauss() * 0.05; c = cDust.clone();
+                    } else { // estrellas sueltas alrededor
+                        r = 0.6 + Math.random() * 1.2; const a = Math.random() * Math.PI * 2;
+                        x = Math.cos(a) * r; z = Math.sin(a) * r; y = gauss() * 0.35; c = cHalo.clone();
+                    }
+                    out[i * 3] = x; out[i * 3 + 1] = y; out[i * 3 + 2] = z;
+                    colr[i * 3] = c.r; colr[i * 3 + 1] = c.g; colr[i * 3 + 2] = c.b;
+                    w[i] = 0.32 + 0.2 / (0.35 + Math.hypot(x, z)); // el centro gira más rápido que los bordes
+                }
+                return { pos: out, col: colr, w, galaxy: true, size: 0.055 };
+            }
+            function sphere() {
+                const out = new Float32Array(N * 3), ga = Math.PI * (3 - Math.sqrt(5));
+                for (let i = 0; i < N; i++) {
+                    const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = ga * i;
+                    out[i * 3] = Math.cos(th) * rr * 1.1; out[i * 3 + 1] = y * 1.1; out[i * 3 + 2] = Math.sin(th) * rr * 1.1;
+                }
+                return { pos: out };
+            }
+            function logo() { // "3DS" nítido: contorno fino de alta resolución, como letras de neón
+                const CW = 520, CH = 230, c = document.createElement('canvas'); c.width = CW; c.height = CH;
+                const x = c.getContext('2d');
+                x.fillStyle = '#fff'; x.font = '900 200px "Arial Black", "Segoe UI Black", Impact, system-ui, sans-serif';
+                x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('3DS', CW / 2, CH / 2 + 8);
+                const d = x.getImageData(0, 0, CW, CH).data, A = (xx, yy) => (xx < 0 || yy < 0 || xx >= CW || yy >= CH) ? 0 : d[(yy * CW + xx) * 4 + 3];
+                const edge = [], fill = [];
+                for (let yy = 0; yy < CH; yy += 2) for (let xx = 0; xx < CW; xx += 2) {
+                    if (A(xx, yy) < 128) continue;
+                    (A(xx + 2, yy) < 128 || A(xx - 2, yy) < 128 || A(xx, yy + 2) < 128 || A(xx, yy - 2) < 128 ? edge : fill).push([xx, yy]);
+                }
+                const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+                shuffle(edge); shuffle(fill);
+                const out = new Float32Array(N * 3), nE = N, SC = 150; // solo contorno: letras de neón nítidas
+                for (let i = 0; i < N; i++) {
+                    const isE = i < nE, src = isE ? edge : fill, p = src[(isE ? i : i - nE) % src.length] || [CW / 2, CH / 2];
+                    out[i * 3] = (p[0] - CW / 2) / SC;
+                    out[i * 3 + 1] = -(p[1] - CH / 2) / SC;
+                    out[i * 3 + 2] = 0;
+                }
+                return { pos: out, flat: true, size: 0.047 };
+            }
+            const SHAPES = [cube(), icosa(), sphere(), galaxy(), logo()];
+            SHAPES.forEach(S => { // radio máximo de cada forma (para que nunca se corte)
+                let m = 0; for (let i = 0; i < S.pos.length; i += 3) m = Math.max(m, Math.hypot(S.pos[i], S.pos[i + 1], S.pos[i + 2]));
+                S.R = m;
+            });
 
-            const cubeRect = document.getElementById('three-container').getBoundingClientRect();
-            const cubeCenterX = cubeRect.left + cubeRect.width / 2;
-            const cubeCenterY = cubeRect.top + cubeRect.height / 2;
-            const dx = event.clientX - cubeCenterX;
-            const dy = event.clientY - cubeCenterY;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            const maxDistance = Math.min(window.innerWidth, window.innerHeight) * 0.5;
-            const normalizedDistance = Math.min(distance / maxDistance, 1);
-            const newSize = 0.6 + normalizedDistance * (1.8 - 0.6);
-            cube.scale.set(newSize, newSize, newSize);
-        }
+            // ---- Partículas ----
+            const geo = new THREE.BufferGeometry();
+            const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), base = new Float32Array(N * 3);
+            const from = new Float32Array(N * 3), cur = new Float32Array(N * 3);
+            const delay = new Float32Array(N), phase = new Float32Array(N), lift = new Float32Array(N * 3);
+            const cA = new THREE.Color('#fff3c9'), cB = new THREE.Color('#facc15'), cC = new THREE.Color('#b8860b');
+            for (let i = 0; i < N; i++) {
+                const t = Math.random(), c = t < 0.5 ? cA.clone().lerp(cB, t * 2) : cB.clone().lerp(cC, (t - 0.5) * 2);
+                base.set([c.r, c.g, c.b], i * 3);
+                phase[i] = Math.random() * Math.PI * 2;
+                lift.set([rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)], i * 3);
+            }
+            col.set(base);
+            const colCur = new Float32Array(base);
+            cur.set(SHAPES[0].pos); pos.set(cur);
+            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            const mat = new THREE.PointsMaterial({ size: 0.06, map: sprite, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+            const stage = new THREE.Group(), pivot = new THREE.Group(), spin = new THREE.Group();
+            stage.add(pivot); pivot.add(spin); scene.add(stage);
+            const points = new THREE.Points(geo, mat);
+            spin.add(points);
 
-        function animate() {
-            requestAnimationFrame(animate);
-            cube.rotation.y += 0.003;
-            cube.rotation.x += 0.003;
-            renderer.render(scene, camera);
-        }
+            // Wireframe fino que aparece cuando la forma está armada
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+            const wire = new THREE.LineSegments(SHAPES[0].lines, lineMat);
+            spin.add(wire);
 
-        init();
+            // ---- Estado y animación ----
+            let shape = 0, morphStart = -10, MORPH = 1.7, HOLD = reduce ? 6 : 3.4, nextAt = HOLD, pulsed = true, pulse = 0;
+            let mx = 0, my = 0, near = 0, nearT = 0, burst = 0, farT = 0.45, far = 0.45;
+            let rotX = 0, rotY = 0, lastT = 0, guardS = 3;
+            const clock = new THREE.Clock();
+            function morphTo(n) {
+                from.set(cur);
+                shape = (n + SHAPES.length) % SHAPES.length;
+                const S = SHAPES[shape];
+                for (let i = 0; i < N; i++) delay[i] = Math.random() * 0.35;
+                morphStart = clock.getElapsedTime();
+                nextAt = morphStart + MORPH + HOLD;
+                pulsed = false;
+                if (S.lines) wire.geometry = S.lines;
+            }
+            const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+            window.addEventListener('pointermove', e => {
+                mx = (e.clientX / window.innerWidth) * 2 - 1;
+                my = (e.clientY / window.innerHeight) * 2 - 1;
+                const r = box.getBoundingClientRect();
+                const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+                nearT = Math.max(0, 1 - d / (r.width * 0.9));
+                // como el cubo original: cerca del mouse se achica, lejos crece y se viene hacia ti
+                farT = Math.min(d / (Math.min(window.innerWidth, window.innerHeight) * 0.55), 1);
+            }, { passive: true });
+            box.style.cursor = 'pointer';
+            box.addEventListener('pointerdown', () => { burst = 1; morphTo(shape + 1); });
+
+            let visible = true;
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+
+            const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+            function frame() {
+                requestAnimationFrame(frame);
+                if (!visible) return;
+                const t = clock.getElapsedTime(), dt = Math.min(Math.max(t - lastT, 0.001), 0.1); lastT = t;
+                if (t >= nextAt) morphTo(shape + 1);
+                if (touchOnly) farT = 0.5 + 0.4 * Math.sin(t * 0.6); // en celular respira sola: crece y se achica
+                const S = SHAPES[shape], mt = (t - morphStart) / MORPH;
+                near += (nearT - near) * (1 - Math.exp(-dt * 3.5));
+                far += (farT - far) * (1 - Math.exp(-dt * 2.6));
+                burst *= 0.94;
+                if (!pulsed && mt >= 1) { pulsed = true; pulse = 1; }
+                pulse *= 0.95;
+                const exp = reduce ? 0 : near * 0.38 + burst * 0.9;
+                const colK = 1 - Math.exp(-dt * 3);
+                for (let i = 0; i < N; i++) {
+                    const i3 = i * 3;
+                    let k = 1;
+                    if (mt < 1.6) k = Math.min(Math.max((mt * 1.6 - delay[i]) / 0.65, 0), 1);
+                    const e = ease(k), arc = Math.sin(e * Math.PI) * 0.35;
+                    let tx = S.pos[i3], ty = S.pos[i3 + 1], tz = S.pos[i3 + 2];
+                    if (S.galaxy && !reduce) { // cada estrella orbita a su velocidad
+                        const ga = S.w[i] * (t - morphStart), gc = Math.cos(ga), gs = Math.sin(ga);
+                        const gx = tx * gc - tz * gs; tz = tx * gs + tz * gc; tx = gx;
+                    }
+                    const x = from[i3] + (tx - from[i3]) * e + lift[i3] * arc;
+                    const y = from[i3 + 1] + (ty - from[i3 + 1]) * e + lift[i3 + 1] * arc;
+                    const z = from[i3 + 2] + (tz - from[i3 + 2]) * e + lift[i3 + 2] * arc;
+                    cur[i3] = x; cur[i3 + 1] = y; cur[i3 + 2] = z;
+                    const w = exp * (0.65 + 0.35 * Math.sin(t * 3 + phase[i]));
+                    pos[i3] = x * (1 + w) + lift[i3] * w * 0.25;
+                    pos[i3 + 1] = y * (1 + w) + lift[i3 + 1] * w * 0.25;
+                    pos[i3 + 2] = z * (1 + w) + lift[i3 + 2] * w * 0.25;
+                    // destello: cada partícula titila a su ritmo
+                    const tw = 0.72 + 0.28 * Math.sin(t * 2.2 + phase[i] * 3) + pulse * 0.4;
+                    const tc = S.col || base;
+                    colCur[i3] += (tc[i3] - colCur[i3]) * colK; colCur[i3 + 1] += (tc[i3 + 1] - colCur[i3 + 1]) * colK; colCur[i3 + 2] += (tc[i3 + 2] - colCur[i3 + 2]) * colK;
+                    col[i3] = colCur[i3] * tw; col[i3 + 1] = colCur[i3 + 1] * tw; col[i3 + 2] = colCur[i3 + 2] * tw;
+                }
+                geo.attributes.position.needsUpdate = true;
+                geo.attributes.color.needsUpdate = true;
+
+                // wireframe visible solo con la forma armada y sin dispersión
+                const ready = S.lines && mt > 1.15 ? 1 : 0;
+                lineMat.opacity += ((ready ? 0.3 : 0) * (1 - Math.min(exp * 2, 1)) - lineMat.opacity) * 0.08;
+
+                // rotación: sigue al mouse + giro propio
+                const inf = S.flat ? 0.22 : 1;
+                rotY += (mx * Math.PI * 0.42 * inf - rotY) * 0.05;
+                rotX += (my * Math.PI * 0.28 * inf - rotX) * 0.05;
+                pivot.rotation.set(rotX, rotY, 0);
+                if (S.flat) { // el logo "3DS" mira de frente
+                    spin.rotation.y = wrap(spin.rotation.y); spin.rotation.x = wrap(spin.rotation.x);
+                    spin.rotation.y += (0 - spin.rotation.y) * 0.06; spin.rotation.x += (0 - spin.rotation.x) * 0.06;
+                } else if (S.galaxy) {
+                    spin.rotation.x = wrap(spin.rotation.x); spin.rotation.x += (0.82 - spin.rotation.x) * 0.05;
+                    spin.rotation.z += (0 - wrap(spin.rotation.z)) * 0.05;
+                    if (!reduce) spin.rotation.y += 0.0012;
+                } else if (!reduce) { spin.rotation.y += 0.0035; spin.rotation.x += 0.0015; }
+
+                // tamaño y profundidad: lejos del mouse la figura crece y avanza hacia la pantalla.
+                // Una sola curva suave (smoothstep) sobre "far", que ya viene suavizado por tiempo real.
+                const gr = far * far * (3 - 2 * far);
+                stage.position.z = -0.3 + gr * 0.9;
+                const dz = DIST - stage.position.z;
+                // único límite: que la punta más cercana no atraviese la cámara (si se sale de la pantalla, no hay drama)
+                const guard = (dz - 0.6) / (S.R * 1.08);
+                guardS += (guard - guardS) * (1 - Math.exp(-dt * 4));   // suave al cambiar de forma
+                const sc = Math.min(0.6 + gr * 2.1, guardS);
+                stage.scale.setScalar(sc);
+                mat.size += ((S.size || 0.06) + near * 0.02 - mat.size) * (1 - Math.exp(-dt * 4));
+                renderer.render(scene, camera);
+            }
+            frame();
+        })();
 
         // Efecto de escritura y botón
         function initTypingEffect() {
-            const text = "Si puedes imaginarlo ✨,\npodemos imprimirlo 🚀";
+            const text = Array.from("Si puedes imaginarlo ✨,\npodemos imprimirlo 🚀");
             const typingTextElement = document.getElementById('typing-text');
             const exploreButton = document.getElementById('explore-button');
             let i = 0;
 
             function typeWriter() {
                 if (i < text.length) {
-                    if (text.charAt(i) === '\n') {
+                    if (text[i] === '\n') {
                         typingTextElement.innerHTML += '<br>';
                     } else {
-                        typingTextElement.innerHTML += text.charAt(i);
+                        typingTextElement.innerHTML += text[i];
                     }
                     i++;
-                    setTimeout(typeWriter, 70);
+                    setTimeout(typeWriter, text[i - 1] === ',' ? 160 : 34);
                 } else {
                     gsap.to(exploreButton, { opacity: 1, y: -20, duration: 0.8, ease: "power2.out" });
                     gsap.to(document.querySelector('#contacto .epic-button'), { opacity: 1, duration: 0.8, ease: "power2.out" });
                 }
             }
 
-            setTimeout(typeWriter, 250);
+            setTimeout(typeWriter, 150);
         }
 
         // Animaciones al scroll
         function checkScroll() {
-            const elements = document.querySelectorAll('.fade-in, .scale-in, .slide-in-left, .slide-in-right, .stagger-in');
+            const elements = document.querySelectorAll('.fade-in, .scale-in, .slide-in-left, .slide-in-right, .stagger-in, .svc-reveal');
             elements.forEach(element => {
                 const rect = element.getBoundingClientRect();
                 if (rect.top < window.innerHeight * 0.9) {
